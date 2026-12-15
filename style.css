@@ -1,0 +1,219 @@
+/* Palette (dark mode) ------------------------------------------
+   #121212 - page background
+   #1E1E1E - sidebar background
+   #333333 - borders
+   #E8E8E8 - main text
+   #A8A8A8 - secondary text
+   #FFFFFF - header and button text
+   #D22030 - CSUN red (header and Play again button)
+   #A8192A - darker red (Play again button on hover)
+   #7BD88F - "correct" message text
+   #FF6B6B - "wrong" message text (a lighter red, easier to read on dark)
+   Map areas (which I set in script.js, matched by the key's swatches):
+   #22A447 - green, a correct answer
+   #E0202E - red, the correct location after a wrong answer
+   #FF9800 - orange, where a wrong answer was clicked
+---------------------------------------------------------------- */
+
+/* Base ------------------------------------------------------------ */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: #E8E8E8;
+    background-color: #121212;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Header ---------------------------------------------------------- */
+.masthead {
+    padding: 16px 24px;
+    background-color: #D22030;
+}
+
+.masthead h1 {
+    margin: 0;
+    font-size: 1.8em;
+    color: #FFFFFF;
+}
+
+/* Layout ---------------------------------------------------------- */
+/* Sidebar that sits beside the map; on narrower screens the sidebar
+   wraps above the map */
+.game {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 24px 16px;
+}
+
+.sidebar {
+    width: 340px;
+    max-width: 100%;
+    padding: 20px;
+    background-color: #1E1E1E;
+    border: 1px solid #333333;
+    border-radius: 10px;
+}
+
+.sidebar h2 {
+    margin: 0 0 12px;
+    font-size: 1.15em;
+}
+
+/* Map ------------------------------------------------------------- */
+/* The map stays a fixed size, since it can't be panned or zoomed.
+   On a screen narrower than the map, the frame scrolls sideways
+   instead of shrinking the map and cutting off part of campus */
+/* The padding leaves room for the green ring around the map
+   after a perfect game */
+.map-frame {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 10px;
+    border-radius: 18px;
+}
+
+#map {
+    width: 640px;
+    height: 640px;
+    border: 1px solid #333333;
+    border-radius: 10px;
+}
+
+/* Extra functionality: a perfect game (5 of 5) puts a thick green
+   ring around the map, flashes 3 times, then stays until the next
+   game. script.js adds the .perfect class */
+.map-frame.perfect {
+    background-color: #22A447;
+    animation: celebrate 0.8s ease-in-out 3;
+}
+
+@keyframes celebrate {
+    50% {
+        background-color: transparent;
+    }
+}
+
+/* Stats ----------------------------------------------------------- */
+.stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #A8A8A8;
+}
+
+.stats p {
+    margin: 0 0 12px;
+}
+
+.stats span {
+    color: #E8E8E8;
+    font-weight: bold;
+}
+
+/* Color key ------------------------------------------------------- */
+/* Extra functionality: explains the colors on the map, including the
+   orange guess mark */
+.key {
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9em;
+    color: #A8A8A8;
+}
+
+.key li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Each swatch looks like a small version of its area on the map:
+   the color as a border, with a see-through fill */
+.swatch {
+    width: 14px;
+    height: 14px;
+    border: 2px solid;
+    border-radius: 2px;
+}
+
+.swatch.correct {
+    border-color: #22A447;
+    background-color: rgba(34, 164, 71, 0.35);
+}
+
+.swatch.missed {
+    border-color: #E0202E;
+    background-color: rgba(224, 32, 46, 0.35);
+}
+
+.swatch.guess {
+    border-color: #FF9800;
+    background-color: rgba(255, 152, 0, 0.35);
+}
+
+/* Questions ------------------------------------------------------- */
+/* Extra functionality: the question counter above the list */
+#question-count {
+    margin: 0 0 6px;
+    font-weight: bold;
+}
+
+#questions {
+    margin: 0;
+    padding-left: 1.4em;
+}
+
+#questions li {
+    margin-bottom: 10px;
+}
+
+/* The correct/wrong line under each question, and the words say it
+   too, so that the result doesn't depend on seeing color */
+.result {
+    display: block;
+    font-weight: bold;
+}
+
+.result.correct {
+    color: #7BD88F;
+}
+
+.result.wrong {
+    color: #FF6B6B;
+}
+
+/* End of game ----------------------------------------------------- */
+#final-score {
+    margin: 16px 0 12px;
+    font-size: 1.8em;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+/* Extra functionality: the final score turns green on a perfect game */
+#final-score.perfect {
+    color: #7BD88F;
+}
+
+#play-again {
+    padding: 10px 18px;
+    font-size: 1em;
+    font-weight: bold;
+    color: #FFFFFF;
+    background-color: #D22030;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#play-again:hover {
+    background-color: #A8192A;
+}

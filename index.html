@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CSUN Map Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- I need script.js to load first, so initMap exists when the Maps API calls it.
+         Both use defer, so the order is kept -->
+    <script src="script.js" defer></script>
+    <!-- Google Maps JavaScript API: loads the map library, then calls initMap (the callback),
+         libraries=geometry adds Google's geometry library that I use to measure how far off a wrong answer was (added feature)-->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAmuL3Pv2rgW-6lym9eg3BJ30Fx6jiK-WE&libraries=geometry&loading=async&callback=initMap" defer></script>
+</head>
+
+<body>
+    <header class="masthead">
+        <h1>CSUN Map Quiz</h1>
+    </header>
+
+    <main class="game">
+        <section class="sidebar">
+            <h2>Double-click the map where you think each location is.</h2>
+
+            <div class="stats">
+                <!-- Extra functionality: timer -->
+                <p>Time: <span id="timer">00:00</span></p>
+                <!-- Extra functionality: best score, saved between visits -->
+                <p>Best: <span id="best-score">none yet</span></p>
+            </div><!-- .stats -->
+
+            <!-- Extra functionality: color key for the areas on the map,
+                 I included an orange mark that shows where a wrong guess landed too-->
+            <ul class="key">
+                <li><span class="swatch correct"></span>Correct answer</li>
+                <li><span class="swatch missed"></span>Correct location you missed</li>
+                <li><span class="swatch guess"></span>Where you guessed</li>
+            </ul>
+
+            <!-- Extra functionality: question counter -->
+            <p id="question-count"></p>
+
+            <!-- Each question is added here in this spot as the game moves along -->
+            <ol id="questions"></ol>
+
+            <p id="final-score"></p>
+            <!-- Extra functionality: Play again button to redo without reloading the page -->
+            <button id="play-again" hidden>Play again</button>
+        </section><!-- .sidebar -->
+
+        <div class="map-frame">
+            <div id="map"></div>
+        </div><!-- .map-frame -->
+    </main>
+</body>
+
+</html>
