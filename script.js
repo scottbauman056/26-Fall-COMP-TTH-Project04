@@ -170,9 +170,6 @@ function askQuestion() {
 }
 
 function handleDoubleClick(e) {
-    if (showClickCoordinates) {
-        console.log("lat: " + e.latLng.lat().toFixed(5) + ", lng: " + e.latLng.lng().toFixed(5));
-    }
 
     if (!acceptingClicks) {
         return;
